@@ -82,8 +82,8 @@ def disable_indexes_and_fks():
             for row in rows:
                 # ...empirically, I'm getting back binary blobs, not
                 # strings.  ???  Understand psycopg3.
-                for k in row.keys():
-                    row[k] = None if row[k] is None else row[k].decode('utf-8')
+                # for k in row.keys():
+                #     row[k] = None if row[k] is None else row[k].decode('utf-8')
 
                 if row['contype'] == 'p':
                     if table in primarykeys:
@@ -114,8 +114,8 @@ def disable_indexes_and_fks():
             cursor.execute( f"SELECT * FROM pg_indexes WHERE tablename='{table}'" )
             rows = cursor.fetchall()
             for row in rows:
-                for k in row.keys():
-                    row[k] = None if row[k] is None else row[k].decode('utf-8')
+                # for k in row.keys():
+                #     row[k] = None if row[k] is None else row[k].decode('utf-8')
                 match = pkindexmatcher.search( row['indexdef'] )
                 if match is None:
                     raise RuntimeError( f"Error parsing index def {row['indexdef']}" )
