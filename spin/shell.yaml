@@ -33,7 +33,7 @@ spec:
       affinity: {}
       containers:
       - name: shell
-        image: registry.nersc.gov/m4616/raknop/liuserver-shell
+        image: registry.nersc.gov/m4616/raknop/liuserver-shell:20261203a
         env:
         - name: PGHOST
           value: postgres

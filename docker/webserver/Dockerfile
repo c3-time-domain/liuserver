@@ -5,12 +5,12 @@
 # You probably want to build for both targets webserver and shell
 #
 # Rob, use:
-#   DOCKER_BUILDKIT=1 docker build --target webserver -t registry.nersc.gov/m4616/raknop/liuserver \
-#                                  -f docker/webserver/Dockerfile .
-#   DOCKER_BUILDKIT=1 docker build --target shell -t registry.nersc.gov/m4616/raknop/liuserver-shell \
-#                                  -f docker/webserver/Dockerfile .
+#   docker build --target webserver -t registry.nersc.gov/m4616/raknop/liuserver:yyyymmddx \
+#            -f docker/webserver/Dockerfile .
+#   docker build --target shell -t registry.nersc.gov/m4616/raknop/liuserver-shell:yyyymmddx \
+#            -f docker/webserver/Dockerfile .
 
-FROM rknop/devuan-daedalus-rknop AS base
+FROM debian:trixie-20261123 AS base
 LABEL maintainer="Rob Knop <rknop@pobox.com>"
 
 SHELL ["/bin/bash", "-c"]
